@@ -5,6 +5,36 @@ Monorepo for **Newsfind topic intelligence** — Claude Code pipeline, RAG, and 
 Legacy **Signal Gather** (CrewAI RSS/signals stack) lives on branch
 `archive/signal_gather-platform` — see `docs/archive/README.md`.
 
+## Related repositories
+
+agent_bench is the **foundation repository**: the proof of concept on which the first
+business model was built. It sets a clear direction for the business logic of the minimal
+viable product: a topic the analyst defines, a plan the analyst approves, primary-source
+evidence, monitoring for news only, read-only sharing. The ideas implemented here, together
+with the documents that record them, are the basis for the first production version of the
+product we offer. This repository earned the first positive customer feedback (the India
+pilot).
+
+| Repository | Role | Source of truth for |
+|---|---|---|
+| `xcervi19/agent_bench` (this repository) | Proof of concept and MVP business logic; runs the pilot slots | The validated business foundations: `docs/specs/business_requirements/`, `docs/product/README.md`, `docs/specs/done/` and the behaviour of the code |
+| [`karelzoha/siftglint`](https://github.com/karelzoha/siftglint) | **Main repository.** The first production version, technical design by Karel Žoha | Technical solution: architecture (ADRs), contracts, code, deployment |
+| [`xcervi19/signalgarther_documents`](https://github.com/xcervi19/signalgarther_documents) | Business: client meeting preparation, marketing, offers, product direction. Text only, never code | Customer promises, pricing and product direction |
+
+Rules for work in this repository:
+
+- The production product is built in Siftglint, not here. Work here keeps the pilot slots
+  running and tests business ideas. Do not treat this stack (Python, Claude CLI, VPS slots) as
+  a precedent that Siftglint must follow.
+- Siftglint may extend the business logic recorded here but must not contradict it. When
+  you change business behaviour here, record it in the done spec so that Siftglint can
+  follow it.
+- New customer promises start in `signalgarther_documents`. Siftglint translates them into
+  `docs/requirements/`.
+- The repositories are private. Read a sibling through a checkout next to this one
+  (`../siftglint`, `../signalgarther_documents`) or through `gh`. Do not change a sibling
+  from a task in this repository; each has its own `AGENTS.md`.
+
 ## Slots — one commit on all three; test1's freeze ended 2026-10-11
 
 test1 was frozen from 2026-09-10 for the first customer's India demo. **The product owner
